@@ -1,0 +1,20 @@
+[1/2] /packages/apps/spack/21/opt/spack/linux-rocky8-zen3/gcc-12.1.0/cuda-13.0.1-x5y4dihvo7xwxgmwwdhedmrmcrjm3cjh/bin/nvcc -MD -MF v4_split.cuda.o.d -ccbin gcc -DTORCH_EXTENSION_NAME=v4_regs -DTORCH_API_INCLUDE_EXTENSION_H -isystem /home/eibanezj/.conda/envs/kvq/lib/python3.11/site-packages/torch/include -isystem /home/eibanezj/.conda/envs/kvq/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /packages/apps/spack/21/opt/spack/linux-rocky8-zen3/gcc-12.1.0/cuda-13.0.1-x5y4dihvo7xwxgmwwdhedmrmcrjm3cjh/include -isystem /home/eibanezj/.conda/envs/kvq/include/python3.11 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_80,code=compute_80 -gencode=arch=compute_80,code=sm_80 --compiler-options '-fPIC' -O3 -lineinfo -Xptxas=-v -std=c++20 -c '/home/eibanezj/Paged-Attention Decode Kernel/kernels/v4_split.cu' -o v4_split.cuda.o 
+ptxas info    : 28 bytes gmem, 224 bytes cmem[4]
+ptxas info    : Compiling entry function '_Z26paged_attention_v4_partialILi7EEvPK6__halfS2_S2_PKiS4_PfS5_S5_iiiiiif' for 'sm_80'
+ptxas info    : Function properties for _Z26paged_attention_v4_partialILi7EEvPK6__halfS2_S2_PKiS4_PfS5_S5_iiiiiif
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 167 registers, used 1 barriers, 35840 bytes smem, 444 bytes cmem[0]
+ptxas info    : Compile time = 42.533 ms
+ptxas info    : Compiling entry function '_Z26paged_attention_v4_partialILi4EEvPK6__halfS2_S2_PKiS4_PfS5_S5_iiiiiif' for 'sm_80'
+ptxas info    : Function properties for _Z26paged_attention_v4_partialILi4EEvPK6__halfS2_S2_PKiS4_PfS5_S5_iiiiiif
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 1 barriers, 20480 bytes smem, 444 bytes cmem[0]
+ptxas info    : Compile time = 28.404 ms
+ptxas info    : Compiling entry function '_Z14combine_splitsPKfS0_S0_P6__halfii' for 'sm_80'
+ptxas info    : Function properties for _Z14combine_splitsPKfS0_S0_P6__halfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 0 barriers, 392 bytes cmem[0]
+ptxas info    : Compile time = 15.394 ms
+[2/2] g++ v4_split.cuda.o -shared -L/home/eibanezj/.conda/envs/kvq/lib/python3.11/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/packages/apps/spack/21/opt/spack/linux-rocky8-zen3/gcc-12.1.0/cuda-13.0.1-x5y4dihvo7xwxgmwwdhedmrmcrjm3cjh/lib64 -lcudart -o v4_regs.so
+done: qwen, v2 then v4, batch 64, 32768 tokens
+done: llama, v4, batch 64, 32768 tokens
